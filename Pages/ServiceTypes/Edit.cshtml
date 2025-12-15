@@ -1,0 +1,55 @@
+﻿@page
+@model AutoRepair.Pages.ServiceTypes.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Servicetype</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post" asp-antiforgery="true">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Servicetype.Id" />
+            <div class="form-group">
+                <label asp-for="Servicetype.Name" class="control-label"></label>
+                <input asp-for="Servicetype.Name" class="form-control" />
+                <span asp-validation-for="Servicetype.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Servicetype.Description" class="control-label"></label>
+                <input asp-for="Servicetype.Description" class="form-control" />
+                <span asp-validation-for="Servicetype.Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Servicetype.Baseprice" class="control-label"></label>
+                <input asp-for="Servicetype.Baseprice" class="form-control" />
+                <span asp-validation-for="Servicetype.Baseprice" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Servicetype.Estimatedduration" class="control-label"></label>
+                <input asp-for="Servicetype.Estimatedduration" class="form-control" />
+                <span asp-validation-for="Servicetype.Estimatedduration" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Servicetype.Isactive" class="control-label"></label>
+                <input asp-for="Servicetype.Isactive" class="form-control" />
+                <span asp-validation-for="Servicetype.Isactive" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,80 @@
+﻿@page
+@model AutoRepair.Pages.Orders.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Order</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+    <form method="post" asp-antiforgery="true">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Order.Id" />
+            <div class="form-group">
+                <label asp-for="Order.Requestid" class="control-label"></label>
+                <select asp-for="Order.Requestid" class="form-control" asp-items="ViewBag.Requestid" ></select>
+                <span asp-validation-for="Order.Requestid" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.Masterid" class="control-label"></label>
+                <select asp-for="Order.Masterid" class="form-control" asp-items="ViewBag.Masterid" ></select>
+                <span asp-validation-for="Order.Masterid" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.Status" class="control-label"></label>
+                <select asp-for="Order.Status" class="form-control" asp-items="ViewBag.Statuses"></select>
+                <span asp-validation-for="Order.Status" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.Totalprice" class="control-label"></label>
+                <input asp-for="Order.Totalprice" class="form-control" />
+                <span asp-validation-for="Order.Totalprice" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.Startdate" class="control-label"></label>
+                <input asp-for="Order.Startdate" class="form-control" />
+                <span asp-validation-for="Order.Startdate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.Enddate" class="control-label"></label>
+                <input asp-for="Order.Enddate" class="form-control" />
+                <span asp-validation-for="Order.Enddate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.Scheduleddate" class="control-label"></label>
+                <input asp-for="Order.Scheduleddate" class="form-control" />
+                <span asp-validation-for="Order.Scheduleddate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.Createdat" class="control-label"></label>
+                <input asp-for="Order.Createdat" class="form-control" />
+                <span asp-validation-for="Order.Createdat" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.Updatedat" class="control-label"></label>
+                <input asp-for="Order.Updatedat" class="form-control" />
+                <span asp-validation-for="Order.Updatedat" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.Notes" class="control-label"></label>
+                <input asp-for="Order.Notes" class="form-control" />
+                <span asp-validation-for="Order.Notes" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

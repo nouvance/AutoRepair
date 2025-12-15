@@ -1,0 +1,129 @@
+﻿@page
+@model AutoRepair.Pages.IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row g-3">
+    <div class="col-6 col-md-3">
+        <div class="card text-white bg-primary h-100">
+            <div class="card-body">
+                <h5 class="card-title">Клиенты</h5>
+                <p class="card-text display-6">@Model.ClientsCount</p>
+            </div>
+            <div class="card-footer">
+                <a asp-page="/Clients/Index" class="text-white stretched-link">Просмотреть</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+        <div class="card text-white bg-success h-100">
+            <div class="card-body">
+                <h5 class="card-title">Автомобили</h5>
+                <p class="card-text display-6">@Model.VehiclesCount</p>
+            </div>
+            <div class="card-footer">
+                <a asp-page="/Vehicles/Index" class="text-white stretched-link">Просмотреть</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+        <div class="card text-white bg-warning h-100">
+            <div class="card-body">
+                <h5 class="card-title">Открытые заявки</h5>
+                <p class="card-text display-6">@Model.OpenRequestsCount</p>
+            </div>
+            <div class="card-footer">
+                <a asp-page="/Requests/Index" class="text-white stretched-link">Просмотреть</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+        <div class="card text-white bg-info h-100">
+            <div class="card-body">
+                <h5 class="card-title">Заказы в работе</h5>
+                <p class="card-text display-6">@Model.OrdersInProgressCount</p>
+            </div>
+            <div class="card-footer">
+                <a asp-page="/Orders/Index" class="text-white stretched-link">Просмотреть</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr />
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                Последние автомобили
+                <a class="btn btn-sm btn-outline-primary float-end" asp-page="/Vehicles/Index">Все</a>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-striped mb-0">
+                    <thead>
+                        <tr><th>Гос. номер</th><th>Марка / Модель</th><th>Клиент</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var v in Model.RecentVehicles)
+                        {
+                            <tr>
+                                <td>@v.Licenseplate</td>
+                                <td>@v.Brand @v.Model</td>
+                                <td>
+                                    <a asp-page="/Clients/Details" asp-route-id="@v.ClientId">@v.ClientName</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                Последние заявки
+                <a class="btn btn-sm btn-outline-primary float-end" asp-page="/Requests/Index">Все</a>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-striped mb-0">
+                    <thead>
+                        <tr><th>Заявка</th><th>Клиент</th><th>Статус</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in Model.RecentRequests)
+                        {
+                            <tr>
+                                <td><a asp-page="/Requests/Details" asp-route-id="@r.Id">@r.Description?.Length > 50 ? r.Description.Substring(0,50) + "..." : r.Description</a></td>
+                                <td>@r.ClientName</td>
+                                <td><span class="badge @(GetStatusBadge(r.Status))">@r.Status</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+@functions {
+    private string GetStatusBadge(string status)
+    {
+        return status switch
+        {
+            "New" => "bg-warning text-dark",
+            "InProgress" => "bg-primary",
+            "Completed" => "bg-success",
+            "Cancelled" => "bg-danger",
+            _ => "bg-secondary"
+        };
+    }
+}
+}

@@ -1,0 +1,90 @@
+﻿@page
+@model AutoRepair.Pages.Orders.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Order[0].Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Order[0].Totalprice)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Order[0].Startdate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Order[0].Enddate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Order[0].Scheduleddate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Order[0].Createdat)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Order[0].Updatedat)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Order[0].Notes)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Order[0].Master)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Order[0].Request)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Order) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Totalprice)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Startdate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Enddate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Scheduleddate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Createdat)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Updatedat)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Notes)
+            </td>
+            <td>
+                @(item.Master != null ? item.Master.Id : (int?)null)
+            </td>
+            <td>
+                @(item.Request != null ? item.Request.Id : (int?)null)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,97 @@
+﻿@page
+@model AutoRepair.Pages.Vehicles.CreateModel
+
+@{
+    ViewData["Title"] = "Добавить автомобиль";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<h4>Автомобиль</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" asp-antiforgery="true">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Vehicle.Clientid" class="control-label">Клиент *</label>
+                <select asp-for="Vehicle.Clientid"
+                        class="form-control"
+                        asp-items="ViewBag.Clientid">
+                    <option value="">-- Выберите клиента --</option>
+                </select>
+
+                <span asp-validation-for="Vehicle.Clientid" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="Vehicle.Brand" class="control-label">Марка *</label>
+                        <input asp-for="Vehicle.Brand" class="form-control" placeholder="Например: Toyota" />
+                        <span asp-validation-for="Vehicle.Brand" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="Vehicle.Model" class="control-label">Модель *</label>
+                        <input asp-for="Vehicle.Model" class="form-control" placeholder="Например: Camry" />
+                        <span asp-validation-for="Vehicle.Model" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="Vehicle.Year" class="control-label">Год выпуска</label>
+                        <input asp-for="Vehicle.Year" class="form-control" type="number" min="1900" max="2100" />
+                        <span asp-validation-for="Vehicle.Year" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="Vehicle.Color" class="control-label">Цвет</label>
+                        <input asp-for="Vehicle.Color" class="form-control" placeholder="Например: Черный" />
+                        <span asp-validation-for="Vehicle.Color" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Vehicle.Licenseplate" class="control-label">Гос. номер *</label>
+                <input asp-for="Vehicle.Licenseplate" class="form-control" placeholder="Например: А123ВС77" />
+                <span asp-validation-for="Vehicle.Licenseplate" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="Vehicle.Vin" class="control-label">VIN номер</label>
+                        <input asp-for="Vehicle.Vin" class="form-control" placeholder="17-значный номер" />
+                        <span asp-validation-for="Vehicle.Vin" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="Vehicle.Mileage" class="control-label">Пробег (км)</label>
+                        <input asp-for="Vehicle.Mileage" class="form-control" type="number" min="0" />
+                        <span asp-validation-for="Vehicle.Mileage" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group mb-3">
+                <input type="submit" value="Создать" class="btn btn-primary" />
+                <a asp-page="Index" class="btn btn-secondary">Назад к списку</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,34 @@
+/* site.css Ч проста€ стилизаци€ */
+
+body {
+    background: #f8f9fa;
+}
+
+.card {
+    border-radius: 0.5rem;
+}
+
+.footer {
+    margin-top: 2rem;
+}
+
+.table td, .table th {
+    vertical-align: middle;
+}
+/* auth styling */
+body {
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+}
+
+.auth-card {
+    border: none;
+    border-radius: .75rem;
+}
+
+.auth-card .form-label {
+    font-weight: 600;
+}
+
+.auth-card .btn {
+    border-radius: .5rem;
+}

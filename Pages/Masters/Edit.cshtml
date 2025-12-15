@@ -1,0 +1,55 @@
+﻿@page
+@model AutoRepair.Pages.Masters.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Master</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post" asp-antiforgery="true">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Master.Id" />
+            <div class="form-group">
+                <label asp-for="Master.Userid" class="control-label"></label>
+                <select asp-for="Master.Userid" class="form-control" asp-items="ViewBag.Userid" ></select>
+                <span asp-validation-for="Master.Userid" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Master.Specialization" class="control-label"></label>
+                <input asp-for="Master.Specialization" class="form-control" />
+                <span asp-validation-for="Master.Specialization" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Master.Experienceyears" class="control-label"></label>
+                <input asp-for="Master.Experienceyears" class="form-control" />
+                <span asp-validation-for="Master.Experienceyears" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Master.Isavailable" class="control-label"></label>
+                <input asp-for="Master.Isavailable" class="form-control" />
+                <span asp-validation-for="Master.Isavailable" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Master.Createdat" class="control-label"></label>
+                <input asp-for="Master.Createdat" class="form-control" />
+                <span asp-validation-for="Master.Createdat" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

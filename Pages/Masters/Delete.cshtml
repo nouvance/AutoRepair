@@ -1,0 +1,52 @@
+﻿@page
+@model AutoRepair.Pages.Masters.DeleteModel
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete</h1>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>Master</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Master.Specialization)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Master.Specialization)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Master.Experienceyears)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Master.Experienceyears)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Master.Isavailable)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Master.Isavailable)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Master.Createdat)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Master.Createdat)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Master.User)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Master.User.Id)
+        </dd>
+    </dl>
+
+    <form method="post" asp-antiforgery="true">
+        <input type="hidden" asp-for="Master.Id" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-page="./Index">Back to List</a>
+    </form>
+</div>

@@ -1,0 +1,66 @@
+﻿@page "{id:int}"
+@model AutoRepair.Pages.Vehicles.DetailsModel
+@{
+    ViewData["Title"] = "Автомобиль — детали";
+}
+
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex justify-content-between">
+            <div>
+                <h5 class="card-title">@Model.Vehicle.Brand @Model.Vehicle.Model (@Model.Vehicle.Licenseplate)</h5>
+                <small class="text-muted">ID: @Model.Vehicle.Id</small>
+            </div>
+            <div>
+                <a asp-page="/Vehicles/Edit" asp-route-id="@Model.Vehicle.Id" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i> Редактировать</a>
+                <a asp-page="/Vehicles/Index" class="btn btn-sm btn-secondary"><i class="bi bi-list"></i> К списку</a>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Клиент</dt>
+            <dd class="col-sm-9">
+                <a asp-page="/Clients/Details" asp-route-id="@Model.Vehicle.Clientid">@Model.ClientName</a>
+            </dd>
+
+            <dt class="col-sm-3">Год</dt>
+            <dd class="col-sm-9">@Model.Vehicle.Year</dd>
+
+            <dt class="col-sm-3">VIN</dt>
+            <dd class="col-sm-9">@Model.Vehicle.Vin</dd>
+
+            <dt class="col-sm-3">Пробег</dt>
+            <dd class="col-sm-9">@Model.Vehicle.Mileage</dd>
+
+            <dt class="col-sm-3">Цвет</dt>
+            <dd class="col-sm-9">@Model.Vehicle.Color</dd>
+
+            <dt class="col-sm-3">Дата добавления</dt>
+            <dd class="col-sm-9">@Model.Vehicle.Createdat?.ToString("g")</dd>
+        </dl>
+
+        <hr />
+
+        <h6>Заявки по этому автомобилю</h6>
+        @if (Model.Vehicle.Requests != null && Model.Vehicle.Requests.Any())
+        {
+            <ul class="list-group">
+                @foreach (var r in Model.Vehicle.Requests.OrderByDescending(x => x.Createdat))
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-start">
+                        <div>
+                            <a asp-page="/Requests/Details" asp-route-id="@r.Id">@r.Description?.Length > 80 ? r.Description.Substring(0,80) + "…" : r.Description</a>
+                            <div><small class="text-muted">@r.Status — @r.Createdat?.ToString("g")</small></div>
+                        </div>
+                        <a class="btn btn-sm btn-outline-primary" asp-page="/Requests/Details" asp-route-id="@r.Id">Открыть</a>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <div class="alert alert-secondary">Для этого автомобиля заявок пока нет. <a asp-page="/Requests/Create" asp-route-vehicleid="@Model.Vehicle.Id">Создать заявку</a></div>
+        }
+    </div>
+</div>

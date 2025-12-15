@@ -1,0 +1,78 @@
+﻿@page
+@model AutoRepair.Pages.Requests.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Request[0].Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Request[0].Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Request[0].Requesteddate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Request[0].Createdat)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Request[0].Updatedat)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Request[0].Client)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Request[0].Servicetype)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Request[0].Vehicle)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Request) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Requesteddate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Createdat)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Updatedat)
+            </td>
+            <td>
+                @(item.Client != null ? item.Client.Id : (int?)null)
+            </td>
+            <td>
+                @(item.Servicetype != null ? item.Servicetype.Id : (int?)null)
+            </td>
+            <td>
+                @(item.Vehicle != null ? item.Vehicle.Id : (int?)null)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

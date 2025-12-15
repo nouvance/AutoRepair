@@ -1,0 +1,44 @@
+﻿@page
+@model AutoRepair.Pages.Auth.LoginModel
+@{
+    ViewData["Title"] = "Вход";
+}
+
+<div>
+    <h2 class="text-center mb-3">Вход</h2>
+
+    <form method="post" asp-antiforgery="true">
+        <input type="hidden" asp-for="ReturnUrl" />
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+        <div class="mb-3">
+            <label class="form-label">Имя пользователя</label>
+            <input asp-for="Username" class="form-control" />
+            <span asp-validation-for="Username" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Пароль</label>
+            <input asp-for="Password" type="password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        @if (Model.Error != null)
+        {
+            <div class="alert alert-danger" role="alert">@Model.Error</div>
+        }
+
+        <div class="d-grid gap-2">
+            <button class="btn btn-primary btn-lg" type="submit">Войти</button>
+        </div>
+
+        <div class="text-center mt-3">
+            <small>Ещё нет аккаунта? <a asp-page="/Auth/Register">Зарегистрируйтесь</a></small>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

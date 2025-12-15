@@ -1,0 +1,60 @@
+﻿@page
+@model AutoRepair.Pages.Masters.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Master[0].Specialization)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Master[0].Experienceyears)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Master[0].Isavailable)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Master[0].Createdat)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Master[0].User)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Master) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Specialization)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Experienceyears)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Isavailable)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Createdat)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.User.Id)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

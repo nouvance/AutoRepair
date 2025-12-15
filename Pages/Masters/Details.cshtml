@@ -1,0 +1,49 @@
+﻿@page
+@model AutoRepair.Pages.Masters.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Master</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Master.Specialization)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Master.Specialization)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Master.Experienceyears)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Master.Experienceyears)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Master.Isavailable)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Master.Isavailable)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Master.Createdat)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Master.Createdat)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Master.User)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Master.User.Id)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.Master.Id">Edit</a> |
+    <a asp-page="./Index">Back to List</a>
+</div>
